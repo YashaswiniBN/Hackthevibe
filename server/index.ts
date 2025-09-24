@@ -1,10 +1,17 @@
 import express, { type Request, Response, NextFunction } from "express";
+import cors from "cors";
+import { connectDatabase } from "./db/index.js";
+import apiRoutes from "./routes/index.js";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+// API routes for hackathon project
+app.use('/api', apiRoutes);
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -37,6 +44,9 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Connect to MongoDB for project insights
+  await connectDatabase();
+  
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
@@ -67,5 +77,6 @@ app.use((req, res, next) => {
     reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
+    log(`API endpoints available at /api`);
   });
 })();

@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import ingestRoutes from './ingest';
-import insightsRoutes from './insights';
-import adminRoutes from './admin';
+import ingestRoutes from './ingest.js';
+import insightsRoutes from './insights.js';
+import adminRoutes from './admin.js';
 
 const router = Router();
 
