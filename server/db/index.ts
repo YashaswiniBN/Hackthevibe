@@ -8,8 +8,9 @@ export async function connectDatabase(): Promise<void> {
     await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB successfully');
   } catch (error) {
-    console.error('MongoDB connection error:', error);
-    process.exit(1);
+    console.warn('MongoDB connection failed - running without database for now:', (error as Error).message);
+    console.log('To use MongoDB, set MONGODB_URI environment variable or start local MongoDB instance');
+    // Don't exit - allow app to run without MongoDB for API testing
   }
 }
 
